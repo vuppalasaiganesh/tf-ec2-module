@@ -1,0 +1,42 @@
+{
+  "name": "vihari",
+  "productName": "Vihari",
+  "version": "0.1.0",
+  "description": "A Chromium-based desktop browser with shields, isolated spaces and Vidya / Jarvis built in",
+  "author": "vuppalasaiganesh",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/unit.test.js",
+    "test:e2e": "node test/e2e.js",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "2.20.3",
+    "@mozilla/readability": "0.6.0",
+    "tldts": "7.6.10"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "in.vihari.browser",
+    "files": ["src/**/*", "package.json"],
+    "protocols": [{ "name": "Web", "schemes": ["http", "https"] }],
+    "electronFuses": { "runAsNode": false, "enableNodeOptionsEnvironmentVariable": false, "enableNodeCliInspectArguments": false },
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Voice questions to your assistant, and sites you allow.",
+        "NSCameraUsageDescription": "Video calls on sites you allow.",
+        "NSLocationUsageDescription": "Sites you allow."
+      }
+    },
+    "linux": { "target": ["AppImage"], "category": "Network" },
+    "win": { "target": ["nsis"] }
+  }
+}
